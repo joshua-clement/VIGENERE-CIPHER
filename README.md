@@ -30,7 +30,50 @@ STEP-8: Repeat the above steps to generate the entire cipher text.
 
 
 ## PROGRAM
+```
+#include <stdio.h>
+#include <string.h>
+void vigenereEncrypt(char text[], const char key[]) {
+    int textLen = strlen(text);
+    int keyLen = strlen(key);
+    for (int i = 0; i < textLen; i++) {
+        char c = text[i];
+        if (c >= 'A' && c <= 'Z') {
+            text[i] = ((c - 'A' + key[i % keyLen] - 'A') % 26) + 'A';
+        }
+        else if (c >= 'a' && c <= 'z') {
+            text[i] = ((c - 'a' + key[i % keyLen] - 'A') % 26) + 'a';
+        }
+    }
+}
+void vigenereDecrypt(char text[], const char key[]) {
+    int textLen = strlen(text);
+    int keyLen = strlen(key);
+    for (int i = 0; i < textLen; i++) {
+        char c = text[i];
+        if (c >= 'A' && c <= 'Z') {
+            text[i] = ((c - 'A' - (key[i % keyLen] - 'A') + 26) % 26) + 'A';
+        }
+        else if (c >= 'a' && c <= 'z') {
+            text[i] = ((c - 'a' - (key[i % keyLen] - 'A') + 26) % 26) + 'a';
+        }
+    }
+}
+int main() {
+    const char *key = "KEY";
+    char message[20];
+    printf("Original Message: ");
+    scanf("%19s", message);
+    vigenereEncrypt(message, key);
+    printf("Encrypted Message: %s\n", message);
+    vigenereDecrypt(message, key);
+    printf("Decrypted Message: %s\n", message);
+    return 0;
+}
 
+```
 ## OUTPUT
+<img width="334" height="121" alt="image" src="https://github.com/user-attachments/assets/5099b612-536e-482e-a732-31f225a537bf" />
 
 ## RESULT
+The program is executed successfully
